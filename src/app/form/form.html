@@ -1,0 +1,35 @@
+<h2>Registration Form</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <!-- EMAIL -->
+  <input type="email" formControlName="email" placeholder="Email">
+  <div *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+    Invalid email
+  </div>
+
+  <!-- PASSWORD -->
+  <input type="password" formControlName="password" placeholder="Password">
+  <div *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+    Min 6 characters
+  </div>
+
+  <!-- CHECKBOX -->
+  <label>
+    <input type="checkbox" formControlName="agree">
+    Accept terms
+  </label>
+
+  <!-- HOBBIES -->
+  <div formArrayName="hobbies">
+    <div *ngFor="let h of hobbies.controls; let i = index">
+      <input [formControlName]="i" placeholder="Hobby">
+    </div>
+  </div>
+
+  <button type="button" (click)="addHobby()">Add hobby</button>
+
+  <!-- SUBMIT -->
+  <button type="submit" [disabled]="form.invalid">Submit</button>
+
+</form>
